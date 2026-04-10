@@ -3,25 +3,355 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ── Smooth scroll ─────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-rajdhani), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  background: #07140B;
+  overflow-x: hidden;
 }
 
+/* ── Custom scrollbar ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #07140B;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #B08A55, #2D551E);
+  border-radius: 3px;
+}
+
+/* ── Utilities ─────────────────────────────────────── */
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+  .no-scrollbar::-webkit-scrollbar {
+    width: 0px;
+    height: 0px;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+  .perspective-1500 {
+    perspective: 1500px;
+  }
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
 }
+
+/* ── Glass panel ───────────────────────────────────── */
+.glass-panel {
+  background: rgba(7, 20, 11, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(203, 190, 154, 0.18);
+}
+
+.glass-panel-strong {
+  background: rgba(7, 20, 11, 0.78);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(203, 190, 154, 0.22);
+}
+
+/* ── Gradient text ─────────────────────────────────── */
+.gradient-text-gold {
+  background: linear-gradient(135deg, #E6D9BC 0%, #B08A55 50%, #D4A843 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, #77B254 0%, #2D551E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Racing stripe decoration ──────────────────────── */
+.racing-stripe {
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(176, 138, 85, 0.08) 8px,
+    rgba(176, 138, 85, 0.08) 16px
+  );
+}
+
+/* ── Glow border on hover ──────────────────────────── */
+.glow-border {
+  position: relative;
+}
+.glow-border::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  background: linear-gradient(135deg, rgba(176,138,85,0.4), rgba(45,85,30,0.4));
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+.glow-border:hover::after {
+  opacity: 1;
+}
+
+/* ── Existing keyframes ────────────────────────────── */
+@keyframes grid-drift {
+  0% {
+    background-position: 0px 0px, 0px 0px, 0px 0px;
+  }
+  100% {
+    background-position: 120px 80px, -80px 120px, 0px 0px;
+  }
+}
+
+@keyframes lane-drift {
+  0% { stroke-dashoffset: 0; }
+  100% { stroke-dashoffset: -64; }
+}
+
+@keyframes pulse-track {
+  0%, 100% { opacity: 0.26; }
+  50% { opacity: 0.5; }
+}
+
+@keyframes pulse-apex {
+  0%, 100% { opacity: 0.22; transform: scale(1); }
+  50% { opacity: 0.72; transform: scale(1.12); }
+}
+
+@keyframes telemetry-marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+/* ── Particle sparkle ─────────────────────────────── */
+@keyframes sparkle-drift {
+  0% {
+    transform: translateY(0) translateX(0) scale(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+    transform: translateY(-20px) translateX(10px) scale(1);
+  }
+  90% {
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-200px) translateX(-30px) scale(0.3);
+    opacity: 0;
+  }
+}
+
+/* ── Card flip ─────────────────────────────────────── */
+@keyframes card-flip-in {
+  from {
+    transform: rotateY(-90deg);
+    opacity: 0;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+/* ── Section reveal ────────────────────────────────── */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(60px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes reveal-left {
+  from {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes reveal-right {
+  from {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* ── Backdrop classes ──────────────────────────────── */
+.tech-backdrop {
+  background-image:
+    radial-gradient(1220px 860px at 52% 12%, #2D551E 0%, #1D3F17 46%, #07140B 100%),
+    radial-gradient(900px 600px at 78% 24%, rgb(176 138 85 / 0.22) 0%, rgb(176 138 85 / 0.1) 42%, transparent 72%),
+    radial-gradient(820px 560px at 20% 82%, rgb(45 85 30 / 0.14) 0%, rgb(45 85 30 / 0.06) 38%, transparent 72%);
+}
+
+.tech-grid {
+  background-image:
+    linear-gradient(140deg, rgb(7 20 11 / 0.62), rgb(7 20 11 / 0.46)),
+    repeating-linear-gradient(120deg, rgb(203 190 154 / 0.055) 0px, rgb(203 190 154 / 0.055) 2px, transparent 2px, transparent 60px);
+  animation: grid-drift 26s linear infinite;
+  opacity: 0.38;
+  -webkit-mask-image: linear-gradient(#07140B, #07140B);
+  mask-image: linear-gradient(#07140B, #07140B);
+}
+
+.telemetry-track {
+  animation: telemetry-marquee 14s linear infinite;
+}
+
+.track-lane {
+  stroke-dasharray: 8 12;
+  animation: lane-drift 10s linear infinite;
+}
+
+.track-pulse {
+  animation: pulse-track 5.4s ease-in-out infinite;
+}
+
+.track-lane-fast {
+  stroke-dasharray: 10 14;
+  animation: lane-drift 7s linear infinite;
+}
+
+.track-apex {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-apex 2.4s ease-in-out infinite;
+}
+
+.curb-red {
+  stroke-dasharray: 18 18;
+  animation: lane-drift 5.2s linear infinite;
+}
+
+.finish-flag-pulse {
+  animation: finish-pulse 2.8s ease-in-out infinite;
+}
+
+@keyframes finish-pulse {
+  0%, 100% { opacity: 0.75; }
+  50% { opacity: 1; }
+}
+
+/* ── Section number ────────────────────────────────── */
+.section-number {
+  font-family: var(--font-orbitron), ui-monospace, monospace;
+  font-size: 5rem;
+  font-weight: 900;
+  line-height: 1;
+  color: rgba(176, 138, 85, 0.06);
+  position: absolute;
+  top: -0.5rem;
+  left: -0.5rem;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ══════════════════════════════════════════════════════
+   RESPONSIVE / MOBILE OPTIMIZATIONS
+   ══════════════════════════════════════════════════════ */
+
+/* Safe area insets for notch / rounded-corner devices */
+body {
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+/* Touch optimizations */
+a, button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+input, textarea, select {
+  font-size: 16px; /* Prevents iOS zoom on focus */
+}
+
+/* ── Mobile: < 640px ── */
+@media (max-width: 639px) {
+  /* Reduce section padding */
+  section {
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+
+  /* Smaller section numbers */
+  .section-number {
+    font-size: 3rem;
+  }
+
+  /* Reduce glass panel padding on mobile */
+  .glass-panel {
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+
+  /* Reduce particle count by hiding canvas on very small screens for performance */
+  /* (handled in component code instead) */
+}
+
+/* ── Tablet: 640px – 1023px ── */
+@media (min-width: 640px) and (max-width: 1023px) {
+  .section-number {
+    font-size: 4rem;
+  }
+}
+
+/* ── Reduce motion for users who prefer it ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .tech-grid, .telemetry-track, .track-lane,
+  .track-pulse, .track-lane-fast, .track-apex,
+  .curb-red, .finish-flag-pulse {
+    animation: none !important;
+  }
+}
+
+/* ── Touch device hover fix ── */
+@media (hover: none) {
+  .glow-border:hover::after {
+    opacity: 0;
+  }
+}
+
