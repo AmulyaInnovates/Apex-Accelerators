@@ -19,6 +19,7 @@
 # misc
 .DS_Store
 *.pem
+Output.mp4
 
 # debug
 npm-debug.log*
