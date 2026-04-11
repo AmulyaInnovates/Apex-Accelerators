@@ -17,7 +17,7 @@ import {
 /* ── dark metallic green and black material matching the car image ──────────────── */
 function CarMesh() {
   const groupRef = useRef<Group>(null!);
-  const obj = useLoader(OBJLoader as any, "/models/car-model.obj") as Group;
+  const obj = useLoader(OBJLoader, "/models/car-model.obj") as Group;
 
   /* apply specific materials based on part names */
   useMemo(() => {
@@ -193,7 +193,6 @@ export function CarModel3D() {
           {/* Textured studio ground reflection plane */}
           <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.8, 0]} receiveShadow>
             <planeGeometry args={[100, 100]} />
-            {/* @ts-ignore */}
             <meshStandardMaterial
               color="#0f1e14"
               metalness={0.5}
